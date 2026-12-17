@@ -1,9 +1,28 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
+  "outputDirectory": "web",
   "fluid": true,
   "functions": {
     "api/index.py": { "maxDuration": 60 }
   },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  "routes": [
+    {
+      "src": "/(.*)",
+      "headers": {
+        "Content-Security-Policy": "default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "DENY",
+        "Referrer-Policy": "no-referrer"
+      },
+      "continue": true
+    },
+    { "src": "/", "dest": "/city/index.html" },
+    { "src": "/classic", "dest": "/index.html" },
+    { "src": "/city\\.js", "dest": "/city/city.js" },
+    { "src": "/city\\.css", "dest": "/city/city.css" },
+    { "src": "/preview\\.json", "dest": "/city/preview.json" },
+    { "src": "/(ui\\.css|ui\\.js|graph\\.js|mark\\.svg)", "dest": "/$1" },
+    { "src": "/(.*)", "dest": "/api/index" }
+  ]
 }
