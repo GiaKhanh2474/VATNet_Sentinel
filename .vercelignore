@@ -1,0 +1,9 @@
+tests/
+docs/
+tools/
+data/city/invoices.csv.xz
+*.bat
+*.command
+__pycache__/
+*.pyc
+.vercel

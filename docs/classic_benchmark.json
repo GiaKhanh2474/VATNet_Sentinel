@@ -1,0 +1,33 @@
+{
+  "python": "3.12.16",
+  "platform": "Linux",
+  "architecture": "x86_64",
+  "n": 20,
+  "unit": "ms",
+  "median": 53.498,
+  "p95": 57.593,
+  "definition": "Load through verified record finding, initial mixed full year, nearest-rank p95",
+  "excludes": "HTTP, UI, interaction, export",
+  "elapsed": [
+    54.501,
+    51.39,
+    54.021,
+    54.693,
+    53.394,
+    57.593,
+    57.505,
+    52.62,
+    57.917,
+    53.5,
+    51.739,
+    52.743,
+    52.571,
+    52.66,
+    52.545,
+    56.889,
+    53.497,
+    53.5,
+    53.064,
+    54.181
+  ]
+}

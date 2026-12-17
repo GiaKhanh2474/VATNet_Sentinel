@@ -1,0 +1,4 @@
+bill_id;supplier_id;customer_id;invoice_date;net;tax;total;ccy
+A-01;STORE_A;STORE_B;28/02/2025;200.00;20.00;220.01;CNY
+A-02;STORE_B;STORE_C;02/03/2025;140.00;14.00;154.00;CNY
+A-03;STORE_A;STORE_B;11/03/2025;240.00;24.00;264.00;CNY

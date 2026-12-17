@@ -1,0 +1,18 @@
+{
+  "name": "Metro 2026",
+  "synthetic": true,
+  "seed": 20261216,
+  "companies": 20000,
+  "input_rows": 3000000,
+  "accepted": 2999574,
+  "excluded": 426,
+  "warnings": 30,
+  "net_cents": 14678578248101,
+  "vat_cents": 1249034868932,
+  "gross_cents": 15927613117033,
+  "registry_sha256": "749a15fd083c21a7cadad8074426f4f6b18e0de907769d4022978a355f0d9a64",
+  "csv_sha256": "5fc4b5d788a37598c3dbe1ccca7e58a863748d51ac0f0a5a7387330904b50958",
+  "compression": "xz",
+  "currency": "CNY",
+  "xz_sha256": "74cef95b82bf779de1ef05a8bf4a086b18ab68ac30bb5c6ba1319a320f04efb6"
+}

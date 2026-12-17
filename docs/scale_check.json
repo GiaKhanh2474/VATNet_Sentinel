@@ -1,0 +1,134 @@
+{
+  "version": "3.0.0",
+  "platform": "Linux",
+  "python": "3.12.16",
+  "scope": "Integration controls on the three named synthetic datasets. Counts can overlap. No accuracy or prevalence inference.",
+  "metro": {
+    "source_rows": 3000000,
+    "summary": {
+      "active": 20000,
+      "candidates": 33,
+      "cap": 16,
+      "checked": 2999574,
+      "count": 2999574,
+      "difference": "0.00",
+      "end": "2026-12-31",
+      "gross": "159,276,131,170.33",
+      "groups": 200,
+      "isolates": 0,
+      "links": 200000,
+      "net": "146,785,782,481.01",
+      "projected": 200000,
+      "start": "2026-01-01",
+      "vat": "12,490,348,689.32",
+      "warnings": 30
+    },
+    "march_count": 256444
+  },
+  "scenarios": {
+    "city": {
+      "inputs": {
+        "invoice_sha256": "3db5c1e564e3db37cbc1aafad6f4e7e39c8aff2784e4bcd6edcb63c00f452811",
+        "registry_sha256": "b235422a35c5ac0db76b49292ad54a5d74fa4833192d25b8a4bce26b63e826a0",
+        "companies": 20000,
+        "count": 3000000,
+        "excluded": 0
+      },
+      "stats": {
+        "active": 20000,
+        "candidates": 40,
+        "cap": 16,
+        "checked": 3000000,
+        "count": 3000000,
+        "difference": "0.10",
+        "end": "2026-12-31",
+        "gross": "183,240,678,177.05",
+        "groups": 42,
+        "isolates": 0,
+        "links": 180666,
+        "net": "166,452,252,401.34",
+        "projected": 180560,
+        "start": "2026-01-01",
+        "vat": "16,788,425,775.61",
+        "warnings": 100
+      },
+      "checks": {
+        "cent": 100,
+        "loop": 858,
+        "new": 12,
+        "price": 504,
+        "relay": 6,
+        "repeat": 492,
+        "short": 1032
+      },
+      "coverage": {
+        "cent": 3000000,
+        "loop": 241167,
+        "new": 20000,
+        "price": 3000000,
+        "relay": 241167,
+        "repeat": 241167,
+        "short": 2972027
+      },
+      "quarter": 496724,
+      "example": {
+        "id": "C0375366",
+        "seller": "D03-0019",
+        "lot_ref": "R77986916"
+      },
+      "repeat": "R39153949"
+    },
+    "national": {
+      "inputs": {
+        "invoice_sha256": "72ee1ed1288dc21b9b306e32bdfa56be4b09ecd863b4c763c3217bdc5a658fe0",
+        "registry_sha256": "2473641f3353431ab084bbebf88b7df6af97dd51c20d6c4acf89d6f920ca257e",
+        "companies": 50000,
+        "count": 5000000,
+        "excluded": 0
+      },
+      "stats": {
+        "active": 50000,
+        "candidates": 60,
+        "cap": 6,
+        "checked": 5000000,
+        "count": 5000000,
+        "difference": "0.01",
+        "end": "2026-12-31",
+        "gross": "304,426,374,837.36",
+        "groups": 62,
+        "isolates": 0,
+        "links": 214398,
+        "net": "276,829,315,744.01",
+        "projected": 210110,
+        "start": "2025-01-01",
+        "vat": "27,597,059,093.34",
+        "warnings": 163
+      },
+      "checks": {
+        "cent": 163,
+        "loop": 2230,
+        "new": 33,
+        "price": 1220,
+        "relay": 10,
+        "repeat": 1080,
+        "short": 2450
+      },
+      "coverage": {
+        "cent": 5000000,
+        "loop": 418768,
+        "new": 50000,
+        "price": 5000000,
+        "relay": 418768,
+        "repeat": 418768,
+        "short": 4948031
+      },
+      "quarter": 464913,
+      "example": {
+        "id": "N0110368",
+        "seller": "P01-1849",
+        "lot_ref": "R97639181"
+      },
+      "repeat": "R09279935"
+    }
+  }
+}
