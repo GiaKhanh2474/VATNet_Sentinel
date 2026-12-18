@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app import Handler
 from src.vatnet.core import require, uid
+from src.vatnet.city import ingest
 from src.vatnet.city.desk import Desk, Pool
 from src.vatnet.persistence.repository import Sessions
 
@@ -37,6 +38,14 @@ class HostedPool(Pool):
             return d
 
 
+HOSTED_BYTES = 4_000_000
+ingest.MAX_BYTES = HOSTED_BYTES
+ingest.REGISTRY_BYTES = HOSTED_BYTES
+LIMITS = dict(
+    bytes=HOSTED_BYTES,
+    download='https://github.com/GiaKhanh2474/VATNet_Sentinel/archive/refs/heads/main.zip',
+    repo='https://github.com/GiaKhanh2474/VATNet_Sentinel',
+)
 SESSIONS = Sessions()
 POOL = HostedPool()
 
@@ -45,6 +54,7 @@ class Facade:
     def __init__(self):
         self.sessions = SESSIONS
         self.pool = POOL
+        self.limits = LIMITS
         self.host = ''
         self.url = ''
 

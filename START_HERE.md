@@ -21,7 +21,7 @@ Guided review for investigators and supervisors. Use the English installation an
 ## Work at scale or bring another file
 
 - **Analyze Metro 2026** loads the included 20,000-company, 3-million-invoice benchmark for arithmetic and network review. Check G079 and INV-2925930. The separate **Classic lab** preserves the two original small exercises.
-- **Import my CSV** accepts a de-identified invoice file and optional registry. For a small test, import both files in `data/walkthrough/`. Check all 15 fields, YYYY-MM-DD and CNY. Use **Check headers** and **Validate and analyze**.
+- **Import my CSV** accepts a de-identified invoice file and optional registry. On your computer there is no limit on file size, rows or companies. Keep free disk space of about three times the file size. The online copy accepts files up to 4 MB only. For a small test, import both files in `data/walkthrough/`. Check all 15 fields, YYYY-MM-DD and CNY. Use **Check headers** and **Validate and analyze**.
 - The two separate Product_02 scenario archives support all seven checks. Extract one dataset at a time. Select `invoices.csv` and `companies.csv` from the same folder. Use `R77986916` for City or `R97639181` for National. The guide lists control totals on page 5 and field definitions on page 7.
 - A dash in the coverage table means the check lacks usable inputs. Thresholds are demonstration settings. Signals cannot establish movement of goods, payment, intent or wrongdoing. No automated referral, external reporting or legal finding is available.
 

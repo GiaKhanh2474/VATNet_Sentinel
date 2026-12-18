@@ -41,7 +41,7 @@ function openModal(title,inner,wide=false){
 
 const nav=[['home','Home'],['network','Network explorer'],['layers','Review queue'],['table','Invoice ledger'],['spark','Agent findings'],['book','Evidence library'],['review','Human review'],['pulse','Run activity'],['shield','Guided review']];
 let token,revision,r=null,man,preview,cat,camera,busy=false,tipTimer,tab=0,metric='count',view='3D',macro=false,macroData=null;
-let scope='group',page=0,search='',edge=null,only=true,groupPage=0,groupText='',staged=false,requestID=0;
+let limits=null,scope='group',page=0,search='',edge=null,only=true,groupPage=0,groupText='',staged=false,requestID=0;
 const fval=(x)=>x==null?'—':money(x);
 const dataLabel=()=>r?.meta.kind==='Imported CSV'?'Imported CSV':'Synthetic data';
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -83,7 +83,7 @@ async function poll(job,op){
  const state=await send('state');setState(state);modal.close();resetPage();
  if(job.status==='error'){go(0);openModal('Analysis stopped',`<p>${esc(job.step)}</p>${btn('close','Return to workspace','reset')}`);return}
  if(op==='export'){go(6);await download()}
- else{go(op==='demo'||(op==='import'&&r?.summary?.guide?.kind!=='cent'&&r?.focus)?8:1);notify('Analysis completed in '+job.seconds+' s on this computer.')}
+ else{go(op==='demo'||(op==='import'&&r?.summary?.guide?.kind!=='cent'&&r?.focus)?8:1);notify('Analysis completed in '+job.seconds+' s '+(limits?'on the demo server.':'on this computer.'))}
 }
 async function start(op,args={}){
  const s=await send(op,args);revision=s.revision;staged=false;await poll(s.job,op)
@@ -96,15 +96,15 @@ function shell(body){
  const order=[0,8,1,2,3,4,5,6],off=i=>!r&&i!==0&&i!==5;
  const hot=r?[['nav','Guided review',8],['signals','Browse signals',''],['firms','Company directory',''],['dates','Analysis dates','']]:[['demo','Try guided demo',''],['metro','Metro 2026',''],['help','How it works','']];
  const files=[['/walkthrough/invoices.csv','Guided invoices CSV'],['/walkthrough/companies.csv','Guided companies CSV'],['/examples/invoices.csv','Basic invoices CSV'],['/examples/alternate_headers.csv','Alternative headers CSV']];
- return `<div class="util"><div class="wrapx"><span>${r?'Local session · '+esc(r.meta.kind)+' · Run '+r.id.slice(0,8):'Local session · No cloud processing'}</span><span class="flex"><button data-a="help">Quick guide</button><span class="sep">|</span>${r?'<button data-a="nav" data-v="7">Run activity</button><span class="sep">|</span>':''}<a href="/classic">Classic lab ↗</a><span class="sep">|</span><span>Version 3.0</span></span></div></div>
- <header class="masthead"><div class="wrapx"><button class="brand" data-a="nav" data-v="0" aria-label="VATNet Sentinel home">${LOGO(60)}<span><b>VATNet Sentinel</b><small>增值税发票网络审查平台 · VAT invoice network review</small></span></button><span class="dsbadge">${r?esc(dataLabel()):'Local only'}</span>
+ return `<div class="util"><div class="wrapx"><span>${(limits?'Online demo':'Local session')+' · '+(r?esc(r.meta.kind)+' · Run '+r.id.slice(0,8):limits?'Files are processed on the demo server':'No cloud processing')}</span><span class="flex"><button data-a="help">Quick guide</button><span class="sep">|</span>${r?'<button data-a="nav" data-v="7">Run activity</button><span class="sep">|</span>':''}<a href="/classic">Classic lab ↗</a><span class="sep">|</span><span>Version 3.0</span></span></div></div>
+ <header class="masthead"><div class="wrapx"><button class="brand" data-a="nav" data-v="0" aria-label="VATNet Sentinel home">${LOGO(60)}<span><b>VATNet Sentinel</b><small>增值税发票网络审查平台 · VAT invoice network review</small></span></button><span class="dsbadge">${r?esc(dataLabel()):limits?'Online demo':'Local only'}</span>
  <div class="seek"><div class="searchbox"><input id="hq" type="search" maxlength="64" aria-label="Search an invoice, company, lot or example ID" placeholder="${r?'Invoice, company or lot ID':'Load a dataset to search'}" ${r?'':'disabled'}><button data-a="hsearch" ${r?'':'disabled'}>${ico('zoom',16)}Search</button><button class="imp" data-a="import">${ico('plus',16)}Import CSV</button></div>
  <div class="hot"><span>Quick links:</span>${hot.map(([a,t,v])=>`<button data-a="${a}" data-v="${v}">${t}</button>`).join('')}</div></div></div></header>
  <nav class="mainnav" aria-label="Main"><div class="wrapx"><button class="navtoggle" data-a="menu" aria-controls="navlist">${ico('menu')}${nav[tab][1]}</button><div id="navlist">${order.map(i=>`<button data-a="nav" data-v="${i}" ${i===tab?'aria-current="page"':''} ${off(i)?'disabled':''}>${nav[i][1]}${i===2&&r?`<em>${num(r.stats.candidates)}</em>`:''}</button>`).join('')}</div></div></nav>
  <main id="main" tabindex="-1" class="${tab===0?'portal':'page'}">${tab===0?body:`<div class="wrapx">${crumbs()}${body}</div>`}</main>
  <footer class="site"><div class="wrapx"><div class="flinks"><button data-a="help">Quick guide</button><span class="sep">|</span><button data-a="explain">Network rules</button><span class="sep">|</span><button data-a="nav" data-v="5">Evidence library</button><span class="sep">|</span><a href="/classic">Classic lab</a>${r?'<span class="sep">|</span><button data-a="clear">Clear workspace</button>':''}</div>
  <div class="fgroups">${files.map(([h,t])=>`<a href="${h}" download>${t}${ico('download',15)}</a>`).join('')}</div>
- <div class="fbody">${LOGO(52)}<div><p>VATNet Sentinel 3.0 · Local record review on this computer. Invoices alone do not establish settlement, intent or market conduct.</p><p>No cloud processing · Use synthetic or de-identified data · Decisions and review packets stay on this device</p></div></div></div></footer>
+ <div class="fbody">${LOGO(52)}<div><p>VATNet Sentinel 3.0 · ${limits?'Online demo of the local record review app.':'Local record review on this computer.'} Invoices alone do not establish settlement, intent or market conduct.</p><p>${limits?'Online demo copy · Use the local app for private files · Sessions are temporary':'No cloud processing · Use synthetic or de-identified data · Decisions and review packets stay on this device'}</p></div></div></div></footer>
  <div class="dock" aria-label="Tools">${[['help','info','Quick guide',''],['nav','chat','Ask the agent',4],['nav','review','Human review',6],['nav','pulse','Run activity',7]].map(([a,i,t,v])=>`<button data-a="${a}" data-v="${v}" ${a==='nav'&&!r?'disabled':''}>${ico(i,22)}${t}</button>`).join('')}<button data-a="top">${ico('up',22)}Top</button><button class="hide" data-a="dock" aria-label="Hide tools">Hide</button></div><button class="docktab" data-a="dock">Tools</button>`
 }
 function crumbs(){
@@ -162,7 +162,7 @@ function home(){
   `<div class="wrapx"><div class="hotblock"><div class="hotlead"><span>Document checks</span><b>7</b><small>run on this computer</small></div><div class="hotgrid">
   <button data-a="demo"><b>Try guided demo<span class="tag">Start here</span></b><span>52 invoices · a four-company loop</span></button>
   <button data-a="metro"><b>Analyze Metro 2026</b><span>3,000,000 invoices · 20,000 companies</span></button>
-  <button data-a="import"><b>Import my CSV</b><span>UTF-8 · up to 5 million invoices</span></button>
+  <button data-a="import"><b>Import my CSV</b><span>UTF-8 · ${limits?'up to '+mb(limits.bytes)+' online':'no size limit on this computer'}</span></button>
   <button data-a="help"><b>How it works</b><span>Quick guide to the workspace</span></button>
   <a href="/walkthrough/invoices.csv" download><b>Guided invoices<span class="tag grey">CSV</span></b><span>All seven checks · pair with companies</span></a>
   <a href="/walkthrough/companies.csv" download><b>Guided companies<span class="tag grey">CSV</span></b><span>Registry for the guided pair</span></a>
@@ -201,11 +201,14 @@ function home(){
  ${!m.checked?'<div class="notice warning">VAT and gross columns are both needed to check the invoice total. Other document checks may still be available.</div>':''}</section></div>
  <section class="card pad between"><div><h2>Change dataset</h2><p>Save review packets first. A successful replacement clears the active results.</p></div>${actions}${btn('clear','Clear workspace','close')}</section>${examples}</div>`
 }
+const mb=n=>(n/1e6).toFixed(n<1e7?1:0)+' MB';
+const localNote=()=>`<div class="notice warning" id="sizewarn">${ico('shield',17)}<div><b>Need a larger file?</b> Run VATNet Sentinel on your computer. Files of any size stay on your machine.<ol class="steps"><li>Install Python 3.10 or later.</li><li><a href="${esc(limits.download)}" target="_blank" rel="noopener noreferrer">Download the ZIP</a> and extract it.</li><li>Open <code>Start_Windows.bat</code> on Windows or <code>Start_macOS_Linux.command</code> on macOS and Linux.</li></ol><a href="${esc(limits.repo)}" target="_blank" rel="noopener noreferrer">Source and instructions on GitHub</a></div></div>`;
 function picker(){
  openModal('Import a local CSV',`${r?'<div class="notice warning">A successful import replaces the active analysis and clears decisions. Download closed reviews first.</div>':''}<p>Use authorized, de-identified company data or synthetic records. Remove personal identifiers, bank details and free-text notes before importing.</p>
  <label>Invoice CSV · required<input type="file" id="infile" accept=".csv,text/csv"></label>
  <label>Company registry · optional<input type="file" id="regfile" accept=".csv,text/csv"></label>
- <small>UTF-8 with a header. Comma, semicolon, tab or vertical bar. Up to 1 GiB, 5 million invoices and 50,000 companies. The optional registry requires company_id.</small>
+ <small>UTF-8 with a header. Comma, semicolon, tab or vertical bar. ${limits?'Up to '+mb(limits.bytes)+' per file on this online copy.':'No size, row or company limit on this computer. Keep free disk space of about three times the file size.'} The optional registry requires company_id.</small>
+ ${limits?localNote():''}
  <label class="ack"><input type="checkbox" id="consent">I am authorized to analyze these de-identified or synthetic records on this machine.</label>
  <div id="filebar" hidden><progress id="fileprogress" max="100"></progress><p id="filelabel"></p></div>
  ${btn('stage','Check headers','arrow','primary')}`);
@@ -217,7 +220,7 @@ async function upload(part,file){
 async function stage(){
  const f=$('infile').files[0],reg=$('regfile').files[0];
  if(!f||!$('consent').checked)throw Error('Select the invoice CSV and confirm the data boundary.');
- if(f.size>1073741824||reg?.size>16777216)throw Error('Invoice files must fit within 1 GiB and registries within 16 MiB.');
+ if(limits&&(f.size>limits.bytes||reg?.size>limits.bytes)){$('sizewarn')?.classList.add('error');throw Error('This online copy accepts files up to '+mb(limits.bytes)+'. Run VATNet Sentinel on your computer to import larger files without a limit.')}
  $('filebar').hidden=false;$('filelabel').textContent='Staging the local files and checking headers…';
  let info=await upload('invoices',f);if(reg)await upload('companies',reg);
  mapDialog(info,!!reg)
@@ -639,7 +642,7 @@ modal.addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
 modal.addEventListener('click',e=>{if(e.target===modal)closeDialog()});
 work(async()=>{
  const [state,sample]=await Promise.all([fetch('/city/bootstrap').then(read),fetch('/preview.json').then(read)]);
- token=state.csrf;man=state.manifest;preview=sample;setState(state);resetPage();
+ token=state.csrf;man=state.manifest;limits=state.limits||null;preview=sample;setState(state);resetPage();
  if(state.job?.status==='running'){await poll(state.job,state.job.op);return}
  go(r?(r.focus&&r.meta.kind==='Guided demo'?8:1):0)
 });

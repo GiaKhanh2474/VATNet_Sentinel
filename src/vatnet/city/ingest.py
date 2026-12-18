@@ -32,9 +32,11 @@ NEEDED={'seller_id','buyer_id','issue_date','net_amount'}
 ID=re.compile(r'[A-Za-z0-9][A-Za-z0-9_.-]{0,63}\Z')
 AMOUNT=re.compile(r'[0-9]{1,10}(?:\.[0-9]{1,2})?\Z')
 RATE=re.compile(r'[0-9]{1,3}(?:\.[0-9]{1,4})?%?\Z')
-MAX_ROWS=5_000_000
-MAX_FIRMS=50_000
-MAX_BYTES=1024**3
+MAX_ROWS=None
+MAX_FIRMS=None
+MAX_BYTES=None
+REGISTRY_BYTES=None
+def upload_limit(part):return MAX_BYTES if part=='invoices' else REGISTRY_BYTES
 def file_hash(path):
     h=hashlib.sha256()
     with path.open('rb') as f:
@@ -74,7 +76,7 @@ def rows(f,info):
     it=csv.reader(lines(f),delimiter=info['delimiter'],strict=True)
     require(next(it,None)==info['names'],'The CSV header changed. Select the file again.')
     for i,row in enumerate(it,1):
-        require(i<=MAX_ROWS,'The local limit is five million invoice rows.')
+        if MAX_ROWS is not None and i>MAX_ROWS:raise Guard(f'This copy accepts up to {MAX_ROWS:,} invoice rows.')
         if len(row)!=len(info['names']):raise Guard(f'CSV field count mismatch at data row {i:,}. Check delimiters and quoting.')
         yield i,row
 def registry(path):
@@ -86,8 +88,8 @@ def registry(path):
     with stream(path) as f:
         for i,row in rows(f,info):
             code=row[k].strip()
-            require(ID.fullmatch(code) and code not in codes and i<=MAX_FIRMS,
-                    f'Invalid or duplicate registry code at row {i:,}, or the 50,000-firm limit was exceeded.')
+            require(ID.fullmatch(code) and code not in codes,f'Invalid or duplicate registry code at row {i:,}.')
+            if MAX_FIRMS is not None and i>MAX_FIRMS:raise Guard(f'This copy accepts up to {MAX_FIRMS:,} firms.')
             codes[code]=i
             if sector is not None and row[sector].strip():
                 token=row[sector].strip()
@@ -226,7 +228,7 @@ def ingest(path,invoice_file,company_file=None,mapping=None,fmt='ISO',currency='
                         if not company_file:
                             if s not in firms:firms[s]=len(firms)+1
                             if b not in firms:firms[b]=len(firms)+1
-                            require(len(firms)<=MAX_FIRMS,'This build supports up to 50,000 distinct firms.')
+                            if MAX_FIRMS is not None and len(firms)>MAX_FIRMS:raise Guard(f'This copy accepts up to {MAX_FIRMS:,} distinct firms.')
                         batch.append((n,rid,firms[s],firms[b],datekey,a,x,y,z,residual,None))
                         if extra:
                             it,qty,up,ack,lot=(row[k].strip() for k in di)

@@ -87,7 +87,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.command=='GET':
             if self.path=='/city/bootstrap':
                 sid,ctl,key=self.server.sessions.open(sid,True)
-                return self.reply(dict(csrf=key,manifest=manifest(),**self.server.pool.get(sid).state()),cookie=sid)
+                return self.reply(dict(csrf=key,manifest=manifest(),limits=getattr(self.server,'limits',None),**self.server.pool.get(sid).state()),cookie=sid)
             if self.path!='/api/view': return self.reply({'error':'Page unavailable.'},status=404)
             sid,ctl,key=self.server.sessions.open(sid,True)
             with ctl.lock:

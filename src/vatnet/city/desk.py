@@ -2,7 +2,7 @@
 import csv,hashlib,json,os,shutil,tempfile,time,threading,math
 from pathlib import Path
 from ..core import uid,now,require,Guard
-from .ingest import CITY,MAX_BYTES,ingest,header,file_hash,connect,closing,manifest
+from .ingest import CITY,upload_limit,ingest,header,file_hash,connect,closing,manifest
 from .analytics import Window
 from .review import Review
 from .briefing import next_action
@@ -39,8 +39,9 @@ class Desk:
     def upload(self,rev,part,source,size):
         with self.lock:
             self.token(rev)
-            require(part in ('invoices','companies') and 0<size<=(MAX_BYTES if part=='invoices' else 16*1024**2),
-                    'The invoice limit is 1 GiB. The optional registry limit is 16 MiB.')
+            require(part in ('invoices','companies') and size>0,'Select a non-empty CSV file.')
+            limit=upload_limit(part)
+            if limit is not None and size>limit:raise Guard(f'This copy accepts files up to {limit/1e6:.1f} MB. Run VATNet Sentinel on your computer for larger files.')
             if part=='invoices':
                 self.forget_pending();self.pending=self.root/uid();self.pending.mkdir(mode=0o700)
             require(self.pending is not None,'Stage invoices first.')
